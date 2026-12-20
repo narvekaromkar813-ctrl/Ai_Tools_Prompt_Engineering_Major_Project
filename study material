@@ -1,0 +1,798 @@
+import pypandoc
+
+content = r"""
+AI AND PROMPT ENGINEERING
+BTECH CSE – SECOND YEAR VIVA STUDY MATERIAL
+Case Study 159: Incident Report Summarization and Escalation
+
+============================================================
+PART 1 – ARTIFICIAL INTELLIGENCE FUNDAMENTALS
+============================================================
+
+1. ARTIFICIAL INTELLIGENCE (AI)
+Artificial Intelligence is a branch of computer science that enables machines to perform tasks that normally require human intelligence, such as learning, reasoning, understanding language, recognizing images and solving problems.
+Examples: voice assistants, recommendation systems, chatbots and self-driving systems.
+
+2. MACHINE LEARNING (ML)
+Machine Learning is a subset of AI in which computers learn patterns from data and use those patterns to make predictions or decisions without being explicitly programmed for every situation.
+Example: an email spam classifier learns from examples of spam and non-spam emails.
+
+3. DEEP LEARNING (DL)
+Deep Learning is a subset of Machine Learning that uses neural networks with multiple layers to learn complex patterns from large amounts of data.
+Examples: image recognition, speech recognition and language models.
+
+4. GENERATIVE AI
+Generative AI creates new content based on patterns learned during training. It can generate text, images, audio, video and code.
+Examples: ChatGPT, Gemini, image-generation systems and AI coding assistants.
+
+5. NATURAL LANGUAGE PROCESSING (NLP)
+NLP is a field of AI that helps computers understand, process and generate human language.
+Uses: translation, sentiment analysis, chatbots, summarization and text classification.
+
+6. COMPUTER VISION
+Computer Vision enables computers to interpret information from images and videos.
+Uses: face detection, medical image analysis, object recognition and quality inspection.
+
+7. NEURAL NETWORK
+A neural network is a computational model made of connected units called artificial neurons. It learns patterns by adjusting numerical parameters during training.
+
+8. TYPES OF MACHINE LEARNING
+- Supervised learning: learns from labelled examples. Example: spam detection.
+- Unsupervised learning: finds patterns in unlabelled data. Example: customer clustering.
+- Reinforcement learning: learns through actions, rewards and penalties. Example: an agent learning to play a game.
+
+9. CLASSIFICATION AND REGRESSION
+Classification predicts a category or class, such as spam/not spam.
+Regression predicts a continuous numerical value, such as house price or temperature.
+
+10. CLASSIFICATION AND CLUSTERING
+Classification is supervised and uses labelled data to predict known classes.
+Clustering is unsupervised and groups similar data points without pre-existing labels.
+
+============================================================
+PART 2 – LARGE LANGUAGE MODELS AND GENERATIVE AI
+============================================================
+
+11. LARGE LANGUAGE MODEL (LLM)
+An LLM is a language model trained on large amounts of text to understand and generate human language. It predicts likely next tokens based on the context.
+Uses: answering questions, summarization, translation, coding and content generation.
+
+12. GPT
+GPT means Generative Pre-trained Transformer.
+Generative: creates content.
+Pre-trained: learns from data before being adapted or used for specific tasks.
+Transformer: uses a neural network architecture based on attention mechanisms.
+
+13. TRANSFORMER
+A Transformer is a neural network architecture that processes sequences using attention mechanisms. It is widely used in modern language models.
+
+14. SELF-ATTENTION
+Self-attention allows a model to consider relationships between different tokens in an input sequence. It helps the model identify which words are important to one another.
+
+15. TOKENIZATION
+Tokenization is the process of splitting text into smaller units called tokens. A token may be a word, part of a word, punctuation mark or other unit.
+
+16. EMBEDDINGS
+An embedding is a numerical vector representation of text, an image or other information. Similar meanings can have vectors that are close together in a vector space.
+
+17. CONTEXT WINDOW
+A context window is the amount of information, measured in tokens, that a model can consider during a particular interaction.
+
+18. TEMPERATURE
+Temperature is a generation setting that influences randomness. Lower values generally produce more predictable output; higher values generally allow more variation. It does not make a model more knowledgeable.
+
+19. HALLUCINATION
+An AI hallucination is an output that sounds confident but contains false, unsupported or invented information.
+Ways to reduce risk: provide trusted context, ask the model not to guess, verify important claims and use reliable sources.
+
+20. GPT VS BERT
+GPT is generally a decoder-based model designed for text generation.
+BERT is an encoder-based model designed mainly for language understanding tasks.
+Both are based on the Transformer architecture.
+
+21. TRAINING VS INFERENCE
+Training is the process of learning model parameters from data.
+Inference is using a trained model to produce an output or prediction.
+
+============================================================
+PART 3 – POPULAR AI TOOLS
+============================================================
+
+22. CHATGPT
+A general-purpose AI assistant used for explanations, writing, coding, summarization, brainstorming, data analysis and supported image tasks.
+
+23. GOOGLE GEMINI
+Google's family of AI models and assistant. It can support tasks involving text and, depending on the model and product, other modalities such as images, audio and video.
+
+24. CLAUDE
+An AI assistant and family of language models developed by Anthropic. It is used for writing, analysis, coding and working with long documents, depending on the product and model.
+
+25. PERPLEXITY
+An AI-powered search and research tool that provides synthesized answers and links to sources.
+
+26. NOTEBOOKLM
+A research assistant that works with sources supplied by the user, such as documents and notes, to summarize and answer questions based on those sources.
+
+27. MICROSOFT COPILOT
+A family of AI assistants integrated into Microsoft products and services, with capabilities depending on the version and subscription.
+
+28. GITHUB COPILOT
+An AI coding assistant that helps developers write, complete, explain and modify code.
+
+29. GOOGLE ANTIGRAVITY
+An agentic development environment from Google designed to help developers work on software projects using AI agents.
+
+30. IMAGE GENERATION TOOLS
+Examples include DALL-E, Midjourney, Adobe Firefly and Stable Diffusion. They generate images from text prompts or other supported inputs.
+
+31. VIDEO GENERATION TOOLS
+Examples include Sora and Runway. These tools generate or edit video using supported text, image or video inputs.
+
+32. HOW TO CHOOSE AN AI TOOL
+Choose based on the task:
+- General explanations and writing: conversational AI assistants.
+- Research with source links: AI search tools.
+- Working with your own notes: document-grounded research assistants.
+- Coding help: coding assistants.
+- Image creation: image-generation tools.
+- Video creation: video-generation tools.
+Always verify important information and check privacy and usage terms before uploading confidential data.
+
+============================================================
+PART 4 – PROMPT ENGINEERING
+============================================================
+
+33. PROMPT
+A prompt is the instruction or input given to an AI model.
+
+34. PROMPT ENGINEERING
+Prompt Engineering is the process of designing, testing and improving instructions so that an AI model produces useful, relevant and correctly formatted outputs.
+
+35. PARTS OF A GOOD PROMPT
+- Role: who the AI should act as.
+- Context: background information.
+- Task: what the AI must do.
+- Constraints: rules or limitations.
+- Output format: how the answer should be presented.
+- Examples: sample inputs and outputs, when useful.
+
+36. ZERO-SHOT PROMPTING
+Asking a model to perform a task without providing examples.
+Example: "Classify this email as spam or not spam."
+
+37. ONE-SHOT PROMPTING
+Providing one example before asking the model to perform the task.
+
+38. FEW-SHOT PROMPTING
+Providing a small number of examples to demonstrate the expected task or output pattern.
+
+39. ROLE-BASED PROMPTING
+Giving the model a role, such as "Act as a Python tutor" or "Act as an IT support analyst."
+
+40. STRUCTURED PROMPTING
+Organizing a prompt into clear sections such as role, context, task, constraints and output format.
+
+41. SYSTEM PROMPT
+An instruction that establishes the model's overall role, behavior or constraints in an application.
+
+42. USER PROMPT
+The task or information supplied by the user during an interaction.
+
+43. PROMPT CHAINING
+Breaking a complex task into smaller prompts, where the output of one step is used as input to the next step.
+Example: extract information first, summarize it next, then classify it.
+
+44. CHAIN-OF-THOUGHT PROMPTING
+A prompting approach that asks a model to work through a problem in intermediate steps. In applications, it is often preferable to request a concise explanation or verifiable steps rather than hidden internal reasoning.
+
+45. OUTPUT CONSTRAINTS
+Rules that specify length, tone, format, allowed values or required fields.
+Example: "Return valid JSON with keys service, symptoms and severity."
+
+46. PROMPT REFINEMENT
+Testing a prompt, reviewing the output and changing the instructions to improve relevance, accuracy or formatting.
+
+47. EXAMPLE OF A GOOD PROMPT
+"Act as a beginner-friendly Python tutor. Explain what a for-loop does. Use simple language, provide one short Python example and show its output. Keep the explanation under 150 words."
+
+============================================================
+PART 5 – ADVANCED PROMPTING AND LLM APPLICATIONS
+============================================================
+
+48. RAG
+RAG means Retrieval-Augmented Generation. It retrieves relevant information from an external knowledge source and supplies it as context to a language model before the model generates an answer.
+Basic flow:
+1. Collect documents.
+2. Split documents into chunks.
+3. Convert chunks into embeddings.
+4. Store embeddings in a vector database or search index.
+5. Retrieve relevant chunks for a user question.
+6. Supply retrieved context to the LLM.
+7. Generate an answer based on the context.
+
+49. CHUNKING
+Chunking means dividing large documents into smaller sections so relevant information can be retrieved more efficiently.
+
+50. VECTOR DATABASE
+A vector database stores vector representations and supports similarity search.
+Examples: Pinecone, Chroma, Weaviate and FAISS (a vector similarity-search library).
+
+51. RAG VS FINE-TUNING
+RAG retrieves external information and gives it to the model as context. Updating the knowledge source can update the information available to the system.
+Fine-tuning further trains a pretrained model on a specialized dataset and changes model parameters.
+RAG is useful for document-based answers; fine-tuning is useful for adapting model behavior or task performance.
+
+52. FINE-TUNING
+Fine-tuning is additional training of a pretrained model using a more specialized dataset to adapt it to a task or domain.
+
+53. AI AGENT
+An AI agent is a system that uses an AI model to pursue a goal by planning steps, using tools and responding to results.
+Possible components: model, instructions, tools, state or memory, planning and feedback.
+
+54. AGENTIC AI
+Agentic AI refers to AI systems designed to pursue goals through multi-step planning and action, often using tools and feedback.
+
+55. FUNCTION CALLING OR TOOL CALLING
+A model can request that an application execute a predefined function. The application executes it and returns the result to the model.
+Example: the model requests get_incident_status("INC102"); the application calls the incident system and returns the status.
+
+56. MCP
+MCP means Model Context Protocol. It is a protocol that standardizes how AI applications connect to external tools, resources and services.
+
+57. MCP VS API
+An API is a general interface for software communication.
+MCP is a protocol with conventions for connecting AI applications to tools and resources. An MCP server may itself communicate with services through APIs.
+
+58. MULTIMODAL AI
+Multimodal AI can process or generate more than one type of information, such as text, images, audio and video.
+
+59. AI WORKFLOW AUTOMATION
+Combining AI with software tools and predefined steps to automate a process.
+Example: read an incoming support email, classify it, summarize it and route it to a team.
+
+60. HUMAN-IN-THE-LOOP (HITL)
+A system design in which a human reviews, approves or corrects AI output or actions.
+It is important for safety, accountability and decisions with significant impact.
+
+============================================================
+PART 6 – APIs AND TECHNICAL INTEGRATION
+============================================================
+
+61. API
+API means Application Programming Interface. It is a defined way for software applications to communicate.
+
+62. AI API
+An AI API lets developers use an AI model from their own application.
+Examples include APIs offered by OpenAI, Google and Anthropic.
+
+63. API KEY
+An API key is a credential used to authenticate or authorize API requests, depending on the service.
+Security practices:
+- Do not publish keys on GitHub.
+- Do not place secrets in public source code.
+- Use environment variables or a secrets manager.
+- Rotate exposed keys.
+- Restrict access where supported.
+
+64. JSON
+JSON means JavaScript Object Notation. It is a lightweight format for exchanging structured data.
+Example:
+{
+  "name": "Student",
+  "course": "BTech CSE",
+  "year": 2
+}
+JSON supports objects, arrays, strings, numbers, booleans and null.
+
+65. HTTP
+HTTP means Hypertext Transfer Protocol. It is used for communication between web clients and servers.
+Common methods:
+- GET: retrieve data.
+- POST: submit data or request processing.
+- PUT: replace a resource.
+- PATCH: partially update a resource.
+- DELETE: delete a resource.
+
+66. WEBHOOK
+A webhook sends information from one application to another when a specified event occurs.
+Example: when an incident is confirmed, the application sends a notification to another system.
+
+67. PYTHON IN AI
+Python is widely used in AI because of its readable syntax and large ecosystem.
+Common libraries:
+- NumPy: numerical operations.
+- Pandas: data manipulation.
+- Matplotlib: visualization.
+- Scikit-learn: traditional machine learning.
+- TensorFlow: deep learning.
+- PyTorch: deep learning.
+- Transformers: pretrained Transformer models.
+- LangChain: building LLM applications and workflows.
+
+68. LIBRARY VS FRAMEWORK
+A library provides reusable functions that the developer calls.
+A framework provides a larger structure and often controls parts of the application's execution flow.
+
+============================================================
+PART 7 – AI EVALUATION, SECURITY AND ETHICS
+============================================================
+
+69. MODEL EVALUATION
+Model evaluation measures how well a model performs on a task using suitable data and metrics.
+
+70. CLASSIFICATION METRICS
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+Precision = TP / (TP + FP)
+Recall = TP / (TP + FN)
+F1 Score = 2 x (Precision x Recall) / (Precision + Recall)
+
+TP = True Positive.
+TN = True Negative.
+FP = False Positive.
+FN = False Negative.
+
+Accuracy is the proportion of all predictions that are correct.
+Precision measures how many predicted positive cases are actually positive.
+Recall measures how many actual positive cases are correctly identified.
+F1 is the harmonic mean of precision and recall.
+
+71. REGRESSION METRICS
+- MAE: Mean Absolute Error.
+- MSE: Mean Squared Error.
+- RMSE: Root Mean Squared Error.
+- R-squared: measures the proportion of variance explained by a regression model.
+
+72. EVALUATING LLM OUTPUTS
+Consider:
+- Accuracy: are claims correct?
+- Relevance: does the response answer the question?
+- Faithfulness: is it supported by the supplied context?
+- Completeness: does it cover the required points?
+- Consistency: are results stable?
+- Safety: does it avoid unsafe or confidential output?
+- Format compliance: does it follow the requested format?
+
+73. AI BIAS
+AI bias is systematic unfairness or skew in AI outputs. It can arise from biased data, unrepresentative samples, feature choices or evaluation methods.
+
+74. RESPONSIBLE AI
+Responsible AI means designing and using AI with fairness, transparency, privacy, security, accountability and human oversight.
+
+75. EXPLAINABLE AI (XAI)
+XAI includes methods that help people understand why an AI system produced a particular result.
+
+76. DATA PRIVACY
+Data privacy means protecting personal and confidential information from unauthorized access, use or disclosure.
+
+77. PROMPT INJECTION
+Prompt injection is an attack in which malicious or untrusted content attempts to manipulate an AI system into ignoring its intended instructions or performing unintended actions.
+Defenses:
+- Treat user and retrieved content as untrusted data.
+- Separate instructions from data.
+- Restrict tool permissions.
+- Avoid placing secrets in model context.
+- Validate outputs.
+- Require human approval for sensitive actions.
+
+78. AI SECURITY
+AI security protects models, data, applications and infrastructure against attacks, misuse and unauthorized access.
+
+79. LIMITATIONS OF GENERATIVE AI
+- Can hallucinate.
+- Can reflect bias in data.
+- May have limited or outdated knowledge.
+- Can misunderstand ambiguous prompts.
+- Can expose data if an application is poorly designed.
+- Can produce inconsistent outputs.
+- Can require significant computing resources.
+- Does not guarantee correct reasoning.
+
+============================================================
+PART 8 – CASE STUDY 159
+INCIDENT REPORT SUMMARIZATION AND ESCALATION
+============================================================
+
+80. PROBLEM STATEMENT
+An IT support team receives incident reports from multiple channels. The goal is to build an automation that summarizes incidents, identifies severity indicators and alerts the appropriate responders.
+
+81. OBJECTIVES
+- Collect reports from a form, email or ticketing tool.
+- Extract affected service, symptoms, start time and user impact.
+- Apply a defined severity matrix using explicit rules and human confirmation.
+- Escalate security-related indicators through the approved incident process.
+
+82. EXPECTED OUTCOMES
+- Create standardized incident summaries.
+- Route alerts to the correct response group.
+- Preserve original reports and timestamps.
+- Avoid exposing secrets or credentials in generated summaries.
+
+83. DELIVERABLES
+- Incident intake and escalation workflow.
+- Structured incident prompt and severity rubric.
+- Synthetic incident scenarios at different severity levels.
+- Security and escalation test checklist.
+
+84. WHAT IS INCIDENT TRIAGE?
+Incident triage is the process of examining a reported IT problem, understanding its impact, assigning priority or severity and deciding which team should handle it.
+
+85. WHAT IS AN INCIDENT?
+An incident is an event that disrupts or reduces the quality of an IT service, or may require investigation under an organization's incident process.
+
+86. WHAT IS INCIDENT SUMMARIZATION?
+It converts a lengthy incident description into a short, standardized report containing important information without inventing missing details.
+
+87. WHAT IS INFORMATION EXTRACTION?
+It identifies specific fields from unstructured text, such as affected service, symptoms, start time, user impact and security indicators.
+
+88. WHAT IS SEVERITY CLASSIFICATION?
+It assigns an incident to a severity category according to a defined impact and urgency matrix.
+
+89. SEV 1 TO SEV 4
+- SEV 1: Critical incident, such as a complete production outage.
+- SEV 2: High-impact incident, such as a major service disruption.
+- SEV 3: Medium-impact incident, such as a limited feature failure.
+- SEV 4: Low-impact incident, such as a minor user-interface issue.
+The organization's actual severity matrix must define the final criteria. Do not classify by keywords alone.
+
+90. WHAT IS SECRET SCANNING?
+Secret scanning checks text for sensitive values such as passwords, API keys and access tokens.
+
+91. WHAT IS REDACTION?
+Redaction removes or masks sensitive information before text is shared with an external service.
+The original report should be preserved separately with appropriate access controls if required by the incident process.
+
+92. WHAT IS LOCAL FALLBACK MODE?
+Local Fallback Mode uses built-in local extraction and rule-based logic instead of making external AI calls.
+In the supplied application screenshot, Local Fallback Mode is checked and the interface says "Local Fallback Extractor (no external AI calls)." Therefore, that displayed run is not using Gemini.
+
+93. WHAT IS GEMINI'S ROLE?
+When configured and selected, Gemini can be used as an external model to understand natural-language incident reports, generate summaries and extract structured information.
+The application communicates with the model through the Gemini API.
+
+94. STEP 1 – INCIDENT INTAKE FORM
+The user supplies:
+- Source channel.
+- Reporter name.
+- Reporter email or ticket ID.
+- Incident report description.
+This is the data collection stage.
+
+95. STEP 2 – SECRET PROTECTION, AI SUMMARY AND RULE ASSESSMENT
+The application:
+- Scans for sensitive information.
+- Sanitizes or redacts secrets before external AI processing.
+- Generates a standardized summary.
+- Extracts affected service, symptoms, start time and user impact.
+- Assesses severity using defined rules.
+- Checks for security indicators.
+- Recommends a response team.
+
+96. STEP 3 – HUMAN SEVERITY CONFIRMATION AND SAVE
+A human responder:
+- Reviews the suggested severity.
+- Confirms or overrides the severity.
+- Enters the responder name.
+- Adds optional triage notes.
+- Confirms and routes the incident, or saves it pending confirmation.
+
+97. WHAT IS THE QUICK-LOAD SYNTHETIC SCENARIOS SECTION?
+It provides predefined sample incident reports that can be loaded into the form for demonstrations and testing. These are synthetic examples, not necessarily real incidents.
+The visible examples include:
+- SEV 1 – Complete Production Checkout Outage.
+- SEV 1 – Active Ransomware and Unauthorized Access.
+- SEV 2 – High Error Rate and Accidental Credential Leak.
+Other scenarios may be available further down the sidebar.
+
+98. WHAT IS THE INCIDENT DASHBOARD?
+It is the section intended to display incident information and status in a more centralized view. The exact metrics and behavior depend on the implementation.
+
+99. WHAT IS THE SEVERITY MATRIX AND SCENARIOS TAB?
+It presents severity rules and sample incidents used to understand or test the classification process.
+
+100. WHAT IS THE SECURITY TEST CHECKLIST?
+It is a set of checks to verify that security-related handling works as intended, such as detecting sensitive information and escalating security indicators.
+
+101. RULE-BASED PROCESSING VS GENERATIVE AI
+Rule-based processing follows predefined conditions and is predictable for the rules it contains.
+Generative AI uses a trained model to interpret language and generate content.
+The case study combines structured rules with optional AI assistance.
+
+102. WHAT IS THE MAIN BENEFIT OF THE PROJECT?
+It combines intake, secret protection, summarization, information extraction, severity assessment, human review and responder routing in one workflow. It aims to reduce repetitive work and make incident reports more consistent.
+
+103. IMPORTANT LIMITATION
+An AI-generated summary or severity recommendation should not automatically be treated as a confirmed fact. Missing information must remain marked as unknown, security incidents must follow the approved process, and a human should review important decisions.
+
+============================================================
+PART 9 – IMPORTANT COMPARISONS
+============================================================
+
+104. AI VS AUTOMATION
+AI can interpret data, learn patterns or generate content.
+Automation executes a workflow or predefined steps. Automation can work without AI. AI and automation can be combined.
+
+105. AI MODEL VS AI APPLICATION
+An AI model is the trained computational system.
+An AI application is the complete software product that may include a model, interface, database, APIs and business logic.
+
+106. GENERATIVE AI VS AGENTIC AI
+Generative AI primarily creates content such as text or images.
+Agentic AI is designed to pursue goals through planning, tool use and multiple actions. An agent may use a generative model.
+
+107. CHATBOT VS AI AGENT
+A chatbot primarily interacts through conversation.
+An AI agent may also plan and use tools to carry out tasks beyond answering.
+
+108. PROMPT ENGINEERING VS FINE-TUNING
+Prompt engineering changes the instructions given to a model and normally does not change model weights.
+Fine-tuning trains the model further and changes its learned parameters.
+
+109. RAG VS FINE-TUNING
+RAG retrieves external information and supplies it as context.
+Fine-tuning further trains the model on specialized examples.
+
+110. LIBRARY VS FRAMEWORK
+A library provides functions that a developer calls.
+A framework provides an application structure and often controls execution flow.
+
+111. OPEN-WEIGHT VS PROPRIETARY MODELS
+Open-weight models make model weights available under specified terms, which may allow local use or customization.
+Proprietary models are controlled by their provider and may be accessed through hosted products or APIs.
+Open-weight does not automatically mean fully open-source.
+
+112. LLM VS SMALL LANGUAGE MODEL
+An LLM is generally larger in scale and intended for broad language tasks.
+An SLM is smaller and may be more resource-efficient or specialized. Actual capabilities depend on the model.
+
+============================================================
+PART 10 – QUICK TECHNICAL VOCABULARY
+============================================================
+
+113. DATASET: A collection of data.
+114. TRAINING DATA: Data used to train a model.
+115. VALIDATION DATA: Data used to tune model settings.
+116. TEST DATA: Data used to evaluate a model.
+117. PARAMETER: A value learned by a model during training.
+118. HYPERPARAMETER: A setting chosen by the developer, such as learning rate.
+119. OVERFITTING: A model performs well on training data but poorly on new data.
+120. UNDERFITTING: A model fails to learn important patterns from the data.
+121. EPOCH: One complete pass through the training dataset.
+122. BATCH SIZE: Number of training examples processed together.
+123. LEARNING RATE: Controls the size of updates during model training.
+124. LOSS FUNCTION: Measures prediction error during training.
+125. GRADIENT DESCENT: An optimization method used to reduce a loss function.
+126. INFERENCE: Using a trained model to produce an output.
+127. VECTOR: An ordered collection of numerical values.
+128. AGI: Artificial General Intelligence, a proposed form of AI with broad general capabilities comparable to human intelligence. It has not been established as achieved.
+129. ASI: Artificial Superintelligence, a hypothetical AI exceeding human intelligence across many domains.
+130. XAI: Explainable Artificial Intelligence.
+131. HITL: Human-in-the-Loop.
+132. MCP: Model Context Protocol.
+133. RAG: Retrieval-Augmented Generation.
+134. NLP: Natural Language Processing.
+135. LLM: Large Language Model.
+
+============================================================
+PART 11 – PRACTICAL PROMPT EXAMPLES
+============================================================
+
+PROMPT 1 – PYTHON CODE
+"Act as a beginner-friendly Python developer. Write a Python program to check whether a number is prime. Use a function, explain the logic, include sample output and keep the code simple."
+
+PROMPT 2 – DOCUMENT SUMMARY
+"Read the supplied document. Summarize its main topic, important points, findings and conclusion. Use simple technical language. Do not add facts that are not present in the document."
+
+PROMPT 3 – INCIDENT EXTRACTION
+"Extract the affected service, symptoms, start time, user impact and security indicators from this incident report. Return the result as JSON. Use 'Not specified' for missing information. Do not guess."
+
+PROMPT 4 – SEVERITY RECOMMENDATION
+"Act as an IT incident analyst. Assess the incident using the supplied severity matrix. Recommend SEV 1, SEV 2, SEV 3 or SEV 4. Consider service criticality, user impact, urgency and security indicators. Explain the recommendation and identify missing information. A human responder must confirm the final severity."
+
+PROMPT 5 – SECRET SCANNING
+"Check the report for possible passwords, API keys and access tokens. Identify and redact sensitive values before external AI processing. Do not reveal or reproduce the secret values."
+
+PROMPT 6 – STRUCTURED JSON
+"Extract incident information and return valid JSON with these fields: service, symptoms, start_time, user_impact and severity. Use null when a value is missing. Do not include text outside the JSON."
+
+============================================================
+PART 12 – 50 VIVA QUESTIONS WITH SHORT ANSWERS
+============================================================
+
+1. What is AI?
+AI enables machines to perform tasks that normally require human intelligence.
+
+2. What is ML?
+ML allows computers to learn patterns from data.
+
+3. What is Deep Learning?
+It uses multi-layer neural networks to learn complex patterns.
+
+4. What is Generative AI?
+AI that creates new content such as text, images and code.
+
+5. What is NLP?
+Technology that helps computers process human language.
+
+6. What is Computer Vision?
+AI that interprets images and videos.
+
+7. What is a neural network?
+A computational model made of interconnected artificial neurons.
+
+8. What is supervised learning?
+Learning from labelled examples.
+
+9. What is unsupervised learning?
+Finding patterns in unlabelled data.
+
+10. What is reinforcement learning?
+Learning through actions and rewards.
+
+11. What is an LLM?
+A large language model trained to understand and generate language.
+
+12. What does GPT stand for?
+Generative Pre-trained Transformer.
+
+13. What is a Transformer?
+A neural network architecture based on attention mechanisms.
+
+14. What is self-attention?
+A mechanism for relating tokens to other tokens in a sequence.
+
+15. What is an embedding?
+A numerical vector representation of information.
+
+16. What is tokenization?
+Splitting text into tokens.
+
+17. What is a context window?
+The amount of context a model can process.
+
+18. What is temperature?
+A setting that influences randomness in generated output.
+
+19. What is hallucination?
+Confident-sounding but false or unsupported AI output.
+
+20. GPT vs BERT?
+GPT is generally decoder-based and generative; BERT is encoder-based and focused on understanding.
+
+21. Name five AI tools.
+ChatGPT, Gemini, Claude, Perplexity and Microsoft Copilot.
+
+22. What is ChatGPT used for?
+Writing, explanations, coding, summarization and other assistant tasks.
+
+23. What is Gemini?
+Google's family of AI models and assistant.
+
+24. What is Perplexity?
+An AI-powered search and research tool.
+
+25. What is NotebookLM?
+A research assistant that works with user-provided sources.
+
+26. What is GitHub Copilot?
+An AI coding assistant.
+
+27. What is Antigravity?
+An agentic software development environment from Google.
+
+28. Name image generation tools.
+DALL-E, Midjourney, Adobe Firefly and Stable Diffusion.
+
+29. Name video generation tools.
+Sora and Runway are examples.
+
+30. What is a prompt?
+An input or instruction given to an AI model.
+
+31. What is prompt engineering?
+Designing and refining prompts to get useful outputs.
+
+32. What is zero-shot prompting?
+Giving a task without examples.
+
+33. What is one-shot prompting?
+Giving one example.
+
+34. What is few-shot prompting?
+Giving a few examples.
+
+35. What is role-based prompting?
+Assigning a role to the model.
+
+36. What is prompt chaining?
+Using the output of one prompt as input to another.
+
+37. What is a system prompt?
+An instruction defining the model's overall behavior.
+
+38. What is structured prompting?
+Organizing instructions into clear sections and output requirements.
+
+39. What is prompt injection?
+Malicious input attempting to manipulate an AI system.
+
+40. What is RAG?
+Retrieving external information and supplying it as context to an LLM.
+
+41. What is fine-tuning?
+Further training a pretrained model on specialized data.
+
+42. What is an AI agent?
+A system that can plan and use tools to pursue a goal.
+
+43. What is MCP?
+A protocol for connecting AI applications with tools and resources.
+
+44. What is an API?
+An interface that allows software applications to communicate.
+
+45. What is an API key?
+A credential used for API authentication or authorization.
+
+46. What is JSON?
+A lightweight format for exchanging structured data.
+
+47. What is Human-in-the-Loop?
+Human review or approval of AI results or actions.
+
+48. What is Explainable AI?
+Methods that help people understand AI decisions.
+
+49. What is AI bias?
+Systematic unfairness or skew in AI results.
+
+50. What is responsible AI?
+AI designed and used with fairness, privacy, security and accountability.
+
+============================================================
+PART 13 – SEVEN-DAY REVISION PLAN
+============================================================
+
+DAY 1: AI fundamentals
+Study AI, ML, DL, Generative AI, NLP, Computer Vision and learning types.
+
+DAY 2: LLMs
+Study GPT, Transformers, attention, tokens, embeddings, context windows and hallucinations.
+
+DAY 3: AI tools
+Study ChatGPT, Gemini, Claude, Perplexity, NotebookLM, Copilot and Antigravity.
+
+DAY 4: Prompt Engineering
+Study prompt structure, zero-shot, one-shot, few-shot, role-based prompting, prompt chaining and output constraints.
+
+DAY 5: Advanced concepts
+Study RAG, chunking, vector databases, fine-tuning, AI agents, MCP, APIs and automation.
+
+DAY 6: Security and Case Study 159
+Study privacy, prompt injection, secret scanning, severity levels and all three project steps.
+
+DAY 7: Mock viva
+Revise definitions, comparisons, practical prompts and the 50 viva questions.
+
+============================================================
+HOW TO ANSWER IN THE VIVA
+============================================================
+
+Use this four-part approach:
+1. Definition: What does the concept mean?
+2. Working: How does it work?
+3. Example: Give a practical example.
+4. Application: Where is it used?
+
+Example answer for RAG:
+"RAG stands for Retrieval-Augmented Generation. It retrieves relevant information from an external knowledge base and supplies that information to a language model as context. The model then generates an answer using that context. For example, a college assistant can retrieve relevant information from college notes before answering a student's question."
+
+FINAL PREPARATION ADVICE
+Understand the concepts instead of memorizing every sentence. Practise explaining each topic in simple language, then connect it to a real application. For Case Study 159, be especially clear about the difference between Gemini mode and Local Fallback Mode, the secret-scanning step, the severity matrix and the human confirmation step.
+
+This is a broad second-year BTech CSE study guide, not a confirmed copy of the university's official syllabus. Check your class notes and faculty instructions for any additional topics.
+"""
+
+output_path = "/mnt/data/AI_and_Prompt_Engineering_BTech_CSE_Viva_Study_Material.txt"
+pypandoc.convert_text(content, "plain", format="md", outputfile=output_path, extra_args=["--standalone"])
+print(output_path)
